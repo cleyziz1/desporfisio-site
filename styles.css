@@ -1721,7 +1721,28 @@ body.is-light-theme .btn-pill--primary {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
+}
+
+.footer-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: var(--radius-pill);
+  background: #0d8c78;
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(1, 89, 75, 0.24);
+  transition: transform 0.25s var(--ease-out), background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.footer-wa-btn:hover {
+  transform: translateY(-2px);
+  background: #086e5e;
+  box-shadow: 0 16px 34px rgba(1, 89, 75, 0.3);
 }
 
 .footer-links {
