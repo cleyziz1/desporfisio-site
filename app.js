@@ -9,7 +9,8 @@
    ========================================================================== */
 
 (() => {
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Keep interactive depth parallax, subtle ambient float, and 3D transitions active
+  // on all computers (including Windows machines with OS "Animation effects" off).
   const isTouchDevice = window.matchMedia("(hover: none), (pointer: coarse)").matches;
 
   /* ------------------------------------------------------------------------
@@ -37,6 +38,8 @@
       bg: "#0E7C72",
       accent: "#8BF6E7",
       img: "assets/img/hero-ortopedia.png",
+      bandImg: "assets/img/prop-faixa.png",
+      ballImg: "assets/img/prop-esfera.png",
       alt: "Escultura 3D representando Fisioterapia Ortopédica e alinhamento da coluna",
       title: "Fisioterapia Ortopédica",
       desc: "Alívio da dor, alinhamento da coluna e recuperação articular.",
@@ -47,6 +50,8 @@
       bg: "#A34B38",
       accent: "#FFD4C2",
       img: "assets/img/hero-pilates.png",
+      bandImg: "assets/img/prop-faixa-pilates.webp",
+      ballImg: "assets/img/prop-esfera-pilates.webp",
       alt: "Escultura 3D de Pilates Clínico em terracota e anel champanhe",
       title: "Pilates Clínico & Postura",
       desc: "Core forte, flexibilidade e proteção ativa para sua coluna.",
@@ -57,6 +62,8 @@
       bg: "#194C7F",
       accent: "#90D3FF",
       img: "assets/img/hero-esportiva.png",
+      bandImg: "assets/img/prop-faixa-esportiva.webp",
+      ballImg: "assets/img/prop-esfera-esportiva.webp",
       alt: "Escultura 3D cinética azul cobalto representando Fisioterapia Esportiva",
       title: "Reabilitação Esportiva",
       desc: "Retorno seguro ao esporte com força, estabilidade e pliometria.",
@@ -67,6 +74,8 @@
       bg: "#543670",
       accent: "#E4C5FF",
       img: "assets/img/hero-miofascial.png",
+      bandImg: "assets/img/prop-faixa-miofascial.webp",
+      ballImg: "assets/img/prop-esfera-miofascial.webp",
       alt: "Escultura 3D de esferas miofasciais ametista e onda lavanda",
       title: "Liberação Miofascial",
       desc: "Soltura profunda de tensões, pontos-gatilho e rigidez diária.",
@@ -81,15 +90,27 @@
   const heroPillTitle = document.getElementById("hero-pill-title");
   const heroPillDesc = document.getElementById("hero-pill-desc");
   const heroLead = document.getElementById("hero-lead");
+  const heroProps = Array.from(document.querySelectorAll(".p-prop[data-prop-type]"));
   const variantBtns = document.querySelectorAll(".variant-btn");
 
+  // Preload alternate hero sculptures and colored bands/balls for instant category switching
+  window.addEventListener("load", () => {
+    Object.values(VARIANTS).forEach((v) => {
+      [v.img, v.bandImg, v.ballImg].forEach((src) => {
+        const pre = new Image();
+        pre.src = src;
+      });
+    });
+  });
+
   // Trigger 3D intro sway 500ms after page opens (SKILL.md §54)
-  if (!prefersReducedMotion && heroMainImg) {
+  if (heroMainImg) {
     setTimeout(() => {
       heroMainImg.classList.add("is-intro-spin");
     }, 500);
   }
 
+  let variantSwapTimer = null;
   variantBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const key = btn.dataset.variant;
@@ -108,12 +129,14 @@
       heroSection.dataset.accent = v.accent;
       setColorTarget(v.bg, v.accent, false);
 
-      // Smooth visual cross-swap
+      // Smooth visual cross-swap for centerpiece, giant word, AND floating bands/balls
       heroMainImg.classList.remove("is-intro-spin");
       heroMainImg.classList.add("is-swapping");
       heroGiantWord.classList.add("is-swapping");
+      heroProps.forEach((p) => p.classList.add("is-prop-swapping"));
 
-      setTimeout(() => {
+      if (variantSwapTimer) clearTimeout(variantSwapTimer);
+      variantSwapTimer = setTimeout(() => {
         heroMainImg.src = v.img;
         heroMainImg.alt = v.alt;
         heroGiantWord.textContent = v.word;
@@ -121,9 +144,15 @@
         heroPillDesc.textContent = v.desc;
         heroLead.textContent = v.lead;
 
+        heroProps.forEach((p) => {
+          const type = p.dataset.propType;
+          p.src = type === "faixa" ? v.bandImg : v.ballImg;
+          p.classList.remove("is-prop-swapping");
+        });
+
         heroMainImg.classList.remove("is-swapping");
         heroGiantWord.classList.remove("is-swapping");
-      }, 220);
+      }, 210);
     });
   });
 
@@ -272,9 +301,9 @@
       const scrollY = window.scrollY + window.innerHeight * 0.35;
       const next = themeSections.find((sec) => sec.offsetTop > scrollY + 40);
       if (next) {
-        next.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+        next.scrollIntoView({ behavior: "smooth" });
       } else {
-        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     });
   }
@@ -336,7 +365,7 @@
     pcV3.setAttribute("cy", lerp(p.mid[1], p.sh[1], 0.65).toFixed(1));
 
     // Subtle organic breathing & scroll sway
-    if (!prefersReducedMotion && pcFigure) {
+    if (pcFigure) {
       const sway = Math.sin(globalProgress * Math.PI * 6) * 3.5;
       pcFigure.setAttribute("transform", `rotate(${sway.toFixed(2)} 60 60)`);
     }
@@ -419,17 +448,16 @@
   let mouseY = 0;
   let smoothMouseX = 0;
   let smoothMouseY = 0;
+  let hasMouseMoved = false;
 
-  if (!prefersReducedMotion && !isTouchDevice) {
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        mouseX = e.clientX / window.innerWidth - 0.5;
-        mouseY = e.clientY / window.innerHeight - 0.5;
-      },
-      { passive: true }
-    );
-  }
+  const onPointer = (e) => {
+    if (e.pointerType === "touch") return;
+    hasMouseMoved = true;
+    mouseX = e.clientX / window.innerWidth - 0.5;
+    mouseY = e.clientY / window.innerHeight - 0.5;
+  };
+  window.addEventListener("pointermove", onPointer, { passive: true });
+  window.addEventListener("mousemove", onPointer, { passive: true });
 
   /* ------------------------------------------------------------------------
      6. FOOTER AQUA-GEL TEXTURE SCROLL REVEAL (SKILL.md §65-70)
@@ -549,7 +577,9 @@
   /* ------------------------------------------------------------------------
      9. MASTER 60FPS ANIMATION LOOP (Smooth color lerp, parallax, scroll kinematics)
      ------------------------------------------------------------------------ */
-  function tick() {
+  function tick(now) {
+    const t = (now || performance.now()) * 0.001;
+
     // 1. Smoothly interpolate full-page background RGB
     currentRgb[0] = lerp(currentRgb[0], targetRgb[0], 0.14);
     currentRgb[1] = lerp(currentRgb[1], targetRgb[1], 0.14);
@@ -563,53 +593,61 @@
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const scrollProgress = clamp(window.scrollY / maxScroll, 0, 1);
 
-    // 3. Mouse / gentle mobile scroll parallax with depth blur + 1/4 wall shadows
-    if (!prefersReducedMotion) {
-      if (isTouchDevice) {
-        smoothMouseX = Math.sin(scrollProgress * Math.PI * 3) * 0.16;
-        smoothMouseY = (scrollProgress - 0.5) * 0.25;
-      } else {
-        smoothMouseX = lerp(smoothMouseX, mouseX, 0.08);
-        smoothMouseY = lerp(smoothMouseY, mouseY, 0.08);
-      }
+    // 3. Universal pointer / touch depth parallax + gentle zero-gravity float + 1/4 wall shadows
+    if (!hasMouseMoved) {
+      // Smooth continuous ambient sway before cursor interaction & on touchscreens
+      smoothMouseX = lerp(smoothMouseX, Math.sin(t * 0.55 + scrollProgress * Math.PI * 2.5) * 0.16, 0.06);
+      smoothMouseY = lerp(smoothMouseY, Math.cos(t * 0.45) * 0.12 + (scrollProgress - 0.5) * 0.18, 0.06);
+    } else {
+      smoothMouseX = lerp(smoothMouseX, mouseX, 0.085);
+      smoothMouseY = lerp(smoothMouseY, mouseY, 0.085);
+    }
 
-      parallaxLayers.forEach((el) => {
-        const d = parseFloat(el.dataset.depth || "0.2");
-        const tx = smoothMouseX * d * 68;
-        const ty = smoothMouseY * d * 68;
-        el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
-        if (d > 0.8) {
-          el.style.filter = "blur(2px) drop-shadow(0 28px 34px rgba(0, 0, 0, 0.24))";
-        }
-      });
+    parallaxLayers.forEach((el) => {
+      const d = parseFloat(el.dataset.depth || "0.2");
+      const phase = parseFloat(el.dataset.phase || "0");
+      const baseRot = parseFloat(el.dataset.rot || "0");
+      const isProp = el.classList.contains("p-prop");
 
-      // Hero centerpiece & its distant wall shadow (1/4 displacement!)
-      if (heroObjWrap && heroWallShadow) {
-        const objX = smoothMouseX * 28;
-        const objY = smoothMouseY * 22;
-        heroObjWrap.style.transform = `translate3d(${objX.toFixed(2)}px, ${objY.toFixed(2)}px, 0)`;
-        heroWallShadow.style.transform = `translate3d(${(24 + objX * 0.25).toFixed(2)}px, ${(34 + objY * 0.25).toFixed(2)}px, 0)`;
-      }
+      // Subtle living zero-gravity drift so bands & balls gently float even when cursor rests
+      const floatX = isProp ? Math.sin(t * 0.72 + phase) * d * 9 : 0;
+      const floatY = isProp ? Math.cos(t * 0.62 + phase * 1.3) * d * 11 : 0;
+      const microRot = isProp ? baseRot + Math.sin(t * 0.5 + phase) * 2.2 : baseRot;
 
-      // Specialty card wall shadows (1/4 parallax)
-      cardWallShadows.forEach((sh) => {
-        sh.style.transform = `translate3d(${(20 + smoothMouseX * 14).toFixed(2)}px, ${(28 + smoothMouseY * 14).toFixed(2)}px, 0)`;
-      });
+      const tx = smoothMouseX * d * 68 + floatX;
+      const ty = smoothMouseY * d * 68 + floatY;
+      el.style.transform = microRot !== 0
+        ? `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${microRot.toFixed(2)}deg)`
+        : `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
+    });
 
-      if (stageGlowA) {
-        stageGlowA.style.transform = `translate3d(${(smoothMouseX * -45).toFixed(1)}px, ${(smoothMouseY * -35).toFixed(1)}px, 0)`;
-      }
+    // Hero centerpiece & its distant wall shadow (1/4 displacement!)
+    if (heroObjWrap && heroWallShadow) {
+      const idleY = Math.sin(t * 1.15) * 4.5;
+      const objX = smoothMouseX * 28;
+      const objY = smoothMouseY * 22 + idleY;
+      heroObjWrap.style.transform = `translate3d(${objX.toFixed(2)}px, ${objY.toFixed(2)}px, 0)`;
+      heroWallShadow.style.transform = `translate3d(${(24 + objX * 0.25).toFixed(2)}px, ${(34 + objY * 0.25).toFixed(2)}px, 0)`;
+    }
 
-      // Hero centerpiece gracefully travels down and fades BEFORE Section 2 canvas enters
-      // (Strict SKILL.md §45 rule: never leave static hero image behind the scroll sequence!)
-      if (heroStage && heroSection) {
-        const heroExit = clamp(window.scrollY / (window.innerHeight * 0.72), 0, 1);
-        const travelY = heroExit * 130;
-        const travelScale = 1 - heroExit * 0.14;
-        const travelOpacity = clamp(1 - heroExit * 1.25, 0, 1);
-        heroStage.style.transform = `translate3d(0, ${travelY.toFixed(1)}px, 0) scale(${travelScale.toFixed(3)})`;
-        heroStage.style.opacity = travelOpacity.toFixed(3);
-      }
+    // Specialty card wall shadows (1/4 parallax)
+    cardWallShadows.forEach((sh) => {
+      sh.style.transform = `translate3d(${(20 + smoothMouseX * 14).toFixed(2)}px, ${(28 + smoothMouseY * 14).toFixed(2)}px, 0)`;
+    });
+
+    if (stageGlowA) {
+      stageGlowA.style.transform = `translate3d(${(smoothMouseX * -45).toFixed(1)}px, ${(smoothMouseY * -35).toFixed(1)}px, 0)`;
+    }
+
+    // Hero centerpiece gracefully travels down and fades BEFORE Section 2 canvas enters
+    // (Strict SKILL.md §45 rule: never leave static hero image behind the scroll sequence!)
+    if (heroStage && heroSection) {
+      const heroExit = clamp(window.scrollY / (window.innerHeight * 0.72), 0, 1);
+      const travelY = heroExit * 130;
+      const travelScale = 1 - heroExit * 0.14;
+      const travelOpacity = clamp(1 - heroExit * 1.25, 0, 1);
+      heroStage.style.transform = `translate3d(0, ${travelY.toFixed(1)}px, 0) scale(${travelScale.toFixed(3)})`;
+      heroStage.style.opacity = travelOpacity.toFixed(3);
     }
 
     // 4. Articulated floating physiotherapy companion icon
