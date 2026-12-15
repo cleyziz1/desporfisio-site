@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desporfisio — Clínica de Reabilitação | Site Conceito</title>
+  <meta name="description" content="Site conceito interativo da Clínica de Reabilitação Desporfisio em Brasília (Ceilândia). Fisioterapia Ortopédica, Pilates Clínico, Reabilitação Esportiva e Liberação Miofascial." />
+  <meta name="theme-color" content="#0E7C72" />
+  <link rel="icon" type="image/png" href="assets/img/logo-desporfisio.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-viewport continuously morphing ambient color canvas -->
+  <div class="stage-bg" id="stage-bg" aria-hidden="true">
+    <div class="stage-bg__glow stage-bg__glow--a"></div>
+    <div class="stage-bg__glow stage-bg__glow--b"></div>
+    <div class="stage-bg__grain"></div>
+  </div>
+
+  <!-- Living Scroll-Driven Physiotherapy Companion Icon (moves & changes pose as you scroll!) -->
+  <aside class="physio-companion" id="physio-companion" aria-label="Indicador animado de fisioterapia">
+    <button class="physio-companion__btn" id="companion-cycle" type="button" title="Clique para avançar para a próxima seção">
+      <svg class="physio-companion__svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <!-- Orbital progress track -->
+        <circle class="pc-track" cx="60" cy="60" r="52" stroke="currentColor" stroke-opacity="0.2" stroke-width="2" />
+        <circle class="pc-progress" id="pc-progress-ring" cx="60" cy="60" r="52" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)" />
+        <!-- Pulse aura -->
+        <circle class="pc-aura" id="pc-aura" cx="60" cy="60" r="34" fill="currentColor" fill-opacity="0.12" />
+        <!-- Articulated human physiotherapy icon (driven by JS scroll kinematics) -->
+        <g id="pc-figure" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Back leg -->
+          <path id="pc-leg-r" d="M 55 68 L 44 82 L 34 94" stroke-width="5" stroke-opacity="0.52" />
+          <!-- Grounded arm -->
+          <path id="pc-arm-g" d="M 67 51 L 72 70 L 76 90" stroke-width="4.8" />
+          <!-- Spine & Torso -->
+          <path id="pc-spine" d="M 53 68 Q 60 59 67 51" stroke-width="7.5" />
+          <!-- Front leg -->
+          <path id="pc-leg-l" d="M 53 68 L 40 80 L 28 92" stroke-width="5.5" />
+          <!-- Upper reaching arm -->
+          <path id="pc-arm-u" d="M 67 51 L 67 34 L 67 17" stroke-width="4.6" />
+          <!-- Head -->
+          <circle id="pc-head" cx="76" cy="52" r="6.2" fill="currentColor" stroke="none" />
+          <!-- Glowing spinal alignment points -->
+          <circle id="pc-v1" cx="55" cy="66" r="2.1" fill="#8BF6E7" stroke="none" />
+          <circle id="pc-v2" cx="60" cy="60" r="2.1" fill="#8BF6E7" stroke="none" />
+          <circle id="pc-v3" cx="65" cy="53" r="2.1" fill="#8BF6E7" stroke="none" />
+        </g>
+      </svg>
+      <span class="physio-companion__meta">
+        <span class="physio-companion__tag" id="companion-label">01 · Desporfisio</span>
+        <span class="physio-companion__sub" id="companion-sub">Role para sentir o movimento</span>
+      </span>
+    </button>
+  </aside>
+
+  <!-- Floating Minimal Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a href="#inicio" class="brand-lockup" aria-label="Clínica de Reabilitação Desporfisio - Início">
+        <img src="assets/img/logo-desporfisio-light.png" alt="Logo Desporfisio Clínica de Reabilitação" class="brand-lockup__img brand-lockup__img--light" />
+        <img src="assets/img/logo-desporfisio.png" alt="" aria-hidden="true" class="brand-lockup__img brand-lockup__img--dark" />
+      </a>
+
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#movimento">Como age</a>
+        <a href="#jornada">Sua jornada</a>
+        <a href="#especialidades">Tratamentos</a>
+        <a href="#guia-paciente">1ª sessão</a>
+        <a href="#equipe">Equipe</a>
+        <a href="https://cleyziz1.github.io/desporfisio-app/baixar.html" target="_blank" rel="noopener noreferrer">Baixar App</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a href="https://wa.me/5561982801057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Desporfisio." target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--primary">
+          <span>Agendar avaliação</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#movimento">Como a fisio age</a>
+      <a href="#jornada">Sua jornada passo a passo</a>
+      <a href="#especialidades">Especialidades</a>
+      <a href="#guia-paciente">Guia da 1ª sessão</a>
+      <a href="#equipe">Equipe &amp; Avaliações</a>
+      <a href="https://cleyziz1.github.io/desporfisio-app/baixar.html" target="_blank" rel="noopener noreferrer">Baixar App do Paciente (Android / iPhone)</a>
+      <a href="https://wa.me/5561982801057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Desporfisio." target="_blank" rel="noopener noreferrer" class="mobile-drawer__cta">Agendar pelo WhatsApp (61) 98280-1057</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         SECTION 1: HERO — Giant Brand Word + 3D Cutout + Variant Switcher + Depth Parallax
+         ============================================================ -->
+    <section class="hero section-theme" id="inicio" data-theme-id="hero" data-bg="#0E7C72" data-accent="#8BF6E7" data-label="01 · Desporfisio" data-sub="Movimento que transforma">
+      <!-- Depth Parallax Floating Props (Mouse-driven with data-depth 0..1; near elements get blur) -->
+      <div class="hero-parallax" aria-hidden="true">
+        <img src="assets/img/prop-faixa.png" alt="" class="p-prop p-prop--band-left" data-depth="0.92" />
+        <img src="assets/img/prop-esfera.png" alt="" class="p-prop p-prop--ball-right" data-depth="0.86" />
+        <img src="assets/img/prop-esfera.png" alt="" class="p-prop p-prop--ball-far" data-depth="0.22" />
+        <div class="p-ring p-ring--1" data-depth="0.32"></div>
+        <div class="p-ring p-ring--2" data-depth="0.58"></div>
+        <img src="assets/img/prop-faixa.png" alt="" class="p-prop p-prop--band-bottom" data-depth="0.45" />
+      </div>
+
+      <!-- Giant Brand / Specialty Display Word Behind Hero Centerpiece -->
+      <div class="hero-giant-word-wrap" aria-hidden="true">
+        <span class="hero-giant-word" id="hero-giant-word" data-depth="0.10">DESPORFISIO</span>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Clínica de Reabilitação · Ceilândia, Brasília - DF</span>
+        </div>
+
+        <!-- Central Protagonist Stage: Wall Shadow (1/4 parallax) + 3D Cutout -->
+        <div class="hero-stage" id="hero-stage">
+          <!-- Distant wall shadow moving 1/4 of centerpiece displacement -->
+          <div class="hero-stage__wall-shadow" id="hero-wall-shadow" aria-hidden="true"></div>
+          <div class="hero-stage__object-wrap" id="hero-object-wrap">
+            <img
+              src="assets/img/hero-ortopedia.png"
+              alt="Escultura 3D representando Fisioterapia Ortopédica e alinhamento da coluna"
+              class="hero-stage__img"
+              id="hero-main-img"
+            />
+          </div>
+          <!-- Floating Info Tag linked to active specialty -->
+          <div class="hero-stage__pill" id="hero-pill">
+            <img src="assets/img/logo-desporfisio-white.png" alt="" class="hero-stage__pill-logo" />
+            <div>
+              <strong id="hero-pill-title">Fisioterapia Ortopédica</strong>
+              <span id="hero-pill-desc">Alívio da dor, alinhamento da coluna e recuperação articular.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Headline & Self-Explanatory Intro -->
+        <div class="hero__content">
+          <h1 class="hero__title">
+            Movimento hoje,<br />
+            <em>mais vida</em> sempre.
+          </h1>
+          <p class="hero__lead" id="hero-lead">
+            Fisioterapia humana, clara e personalizada do primeiro dia até a sua alta. Escolha abaixo o foco do seu cuidado e role para descobrir como seu corpo se recupera.
+          </p>
+
+          <!-- Variant Switcher: changes centerpiece, giant word, copy & ENTIRE background color! -->
+          <div class="variant-switcher" role="tablist" aria-label="Escolha uma especialidade para explorar">
+            <button class="variant-btn is-active" type="button" role="tab" aria-selected="true" data-variant="ortopedia">
+              <span class="variant-dot" style="--dot:#24D1BE"></span>
+              <span>Ortopedia</span>
+            </button>
+            <button class="variant-btn" type="button" role="tab" aria-selected="false" data-variant="pilates">
+              <span class="variant-dot" style="--dot:#F29B7B"></span>
+              <span>Pilates Clínico</span>
+            </button>
+            <button class="variant-btn" type="button" role="tab" aria-selected="false" data-variant="esportiva">
+              <span class="variant-dot" style="--dot:#74C7FF"></span>
+              <span>Esportiva</span>
+            </button>
+            <button class="variant-btn" type="button" role="tab" aria-selected="false" data-variant="miofascial">
+              <span class="variant-dot" style="--dot:#D6A6FF"></span>
+              <span>Miofascial</span>
+            </button>
+          </div>
+
+          <div class="hero__ctas">
+            <a href="#guia-paciente" class="btn-pill btn-pill--solid">
+              <span>Descobrir meu tratamento ideal</span>
+            </a>
+            <a href="#movimento" class="btn-pill btn-pill--ghost">
+              <span>Ver como a fisioterapia funciona</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true">
+          <span class="scroll-cue__mouse"><i></i></span>
+          <span>Role para mover o corpo e explorar cada etapa</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2: SCROLL-CONTROLLED WEBP SEQUENCE — Living Physio Icon!
+         ============================================================ -->
+    <section class="seq-section section-theme" id="movimento" data-theme-id="movimento" data-bg="#083F44" data-accent="#7AF2E2" data-label="02 · Alívio & Movimento" data-sub="Role para alinhar a postura">
+      <div class="seq-sticky">
+        <div class="seq-grid container">
+          <!-- Left: Explanatory Synchronized Story -->
+          <div class="seq-copy">
+            <span class="section-kicker">Animação controlada pela sua rolagem</span>
+            <h2 class="section-title">
+              Veja o que a fisioterapia faz<br />
+              <em>dentro do seu corpo</em>.
+            </h2>
+
+            <div class="seq-stages" id="seq-stages">
+              <article class="seq-stage is-active" data-stage="0">
+                <span class="seq-stage__num">01</span>
+                <div>
+                  <h3>Tensão, bloqueio e sinal de dor</h3>
+                  <p>Quando uma articulação sobrecarrega ou um músculo trava, o corpo compensa a postura. A dor é um alerta — não o fim da linha.</p>
+                </div>
+              </article>
+
+              <article class="seq-stage" data-stage="1">
+                <span class="seq-stage__num">02</span>
+                <div>
+                  <h3>Descompressão e terapia ativa</h3>
+                  <p>Com liberação miofascial, mobilização articular e recursos modernos, aliviamos a pressão sobre vértebras e tendões, devolvendo oxigênio e mobilidade.</p>
+                </div>
+              </article>
+
+              <article class="seq-stage" data-stage="2">
+                <span class="seq-stage__num">03</span>
+                <div>
+                  <h3>Movimento livre — marca Desporfisio</h3>
+                  <p>Fortalecimento inteligente e reeducação postural consolidam o ganho: seu corpo volta a se estender com confiança, leveza e zero medo de se mexer.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="seq-meter" aria-hidden="true">
+              <div class="seq-meter__labels">
+                <span>Tensão inicial</span>
+                <strong id="seq-percent">0% · Alinhamento</strong>
+                <span>Movimento livre</span>
+              </div>
+              <div class="seq-meter__bar"><span id="seq-bar-fill"></span></div>
+            </div>
+          </div>
+
+          <!-- Right: Pure Scroll-Driven WebP Canvas (NO static image hidden behind it!) -->
+          <div class="seq-visual">
+            <div class="seq-canvas-shell">
+              <div class="seq-badge-logo">
+                <img src="assets/img/logo-desporfisio-light.png" alt="Logo Desporfisio" />
+                <span id="seq-phase-chip">Fase 1 · Identificando a tensão</span>
+              </div>
+              <canvas id="movimento-canvas" width="760" height="760" aria-label="Animação interativa de um corpo humano evoluindo da tensão postural até o alongamento livre da Desporfisio"></canvas>
+              <p class="seq-hint">Desça para avançar · Suba para rever cada fase</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3: SELF-EXPLANATORY PATIENT JOURNEY (4 LOGO-STAMPED CARDS)
+         ============================================================ -->
+    <section class="journey-section section-theme" id="jornada" data-theme-id="jornada" data-bg="#15436E" data-accent="#8DD5FF" data-label="03 · Sua Jornada" data-sub="Passo a passo sem mistério">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Autoexplicativo para quem vai começar</span>
+          <h2 class="section-title">
+            Primeira vez na fisioterapia?<br />
+            <em>Funciona assim, passo a passo.</em>
+          </h2>
+          <p class="section-lead">
+            Nada de pressa ou protocolos copiados. Cada etapa na Clínica Desporfisio foi pensada para você se sentir acolhido, informado e seguro desde a chegada.
+          </p>
+        </div>
+
+        <div class="journey-grid">
+          <article class="journey-card logo-card" data-card-color="#15436E" data-pose="0">
+            <div class="logo-card__top">
+              <span class="journey-step">Passo 01</span>
+              <img src="assets/img/logo-desporfisio-light.png" alt="Desporfisio" class="logo-card__brand" />
+            </div>
+            <div class="journey-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-opacity="0.28"/><path d="M14 21l4 4 9-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Avaliação Individual Completa</h3>
+            <p>Ouvimos sua rotina, histórico de dor ou lesão e avaliamos postura, força e amplitude articular com calma (~50 min).</p>
+            <ul class="card-facts">
+              <li>Sem pressa e 100% individualizada</li>
+              <li>Pode trazer exames, mas não é obrigatório</li>
+            </ul>
+          </article>
+
+          <article class="journey-card logo-card" data-card-color="#17517C" data-pose="1">
+            <div class="logo-card__top">
+              <span class="journey-step">Passo 02</span>
+              <img src="assets/img/logo-desporfisio-light.png" alt="Desporfisio" class="logo-card__brand" />
+            </div>
+            <div class="journey-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-opacity="0.28"/><path d="M13 26c2-5 5-8 7-8s5 3 7-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="27" cy="14" r="2.5" fill="currentColor"/></svg>
+            </div>
+            <h3>Plano Claro com Metas Reais</h3>
+            <p>Explicamos em português simples o que está acontecendo e desenhamos seu plano: frequência, fases e objetivo final.</p>
+            <ul class="card-facts">
+              <li>Dormir sem dor, voltar ao esporte ou pós-op</li>
+              <li>Transparência sobre evolução e convênios</li>
+            </ul>
+          </article>
+
+          <article class="journey-card logo-card" data-card-color="#125C72" data-pose="2">
+            <div class="logo-card__top">
+              <span class="journey-step">Passo 03</span>
+              <img src="assets/img/logo-desporfisio-light.png" alt="Desporfisio" class="logo-card__brand" />
+            </div>
+            <div class="journey-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-opacity="0.28"/><path d="M12 22c3-6 13-6 16 0M15 26c2.5-3.5 7.5-3.5 10 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Sessões Ativas e Humanizadas</h3>
+            <p>Você não fica esquecido num aparelho. Combinamos terapia manual, liberação miofascial, eletroterapia, crioterapia e exercícios guiados.</p>
+            <ul class="card-facts">
+              <li>Acompanhamento próximo da fisioterapeuta</li>
+              <li>Intensidade respeitando seu conforto</li>
+            </ul>
+          </article>
+
+          <article class="journey-card logo-card" data-card-color="#0E6B64" data-pose="3">
+            <div class="logo-card__top">
+              <span class="journey-step">Passo 04</span>
+              <img src="assets/img/logo-desporfisio-light.png" alt="Desporfisio" class="logo-card__brand" />
+            </div>
+            <div class="journey-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-opacity="0.28"/><path d="M20 11v18M12 20h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="20" r="5" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h3>Evolução, Pilates e Autonomia</h3>
+            <p>Reavaliamos seus ganhos a cada ciclo e fortalecemos seu corpo (inclusive com Pilates Clínico) para que a dor não volte.</p>
+            <ul class="card-facts">
+              <li>Exercícios simples para manter em casa</li>
+              <li>Alta segura e retorno pleno às atividades</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4: "ESCOLHA O SEU TRATAMENTO" — LOGO CARDS THAT MORPH FULL PAGE COLOR!
+         ============================================================ -->
+    <section class="specialties-section section-theme" id="especialidades" data-theme-id="especialidades" data-bg="#0E6E64" data-accent="#8BF6E7" data-label="04 · Especialidades" data-sub="Passe pelos cartões e veja as cores">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Nossas especialidades</span>
+          <h2 class="section-title">
+            Cada cuidado tem<br />
+            <em>seu ritmo e sua cor</em>.
+          </h2>
+        </div>
+
+        <div class="specialty-stack" id="specialty-stack">
+          <!-- Card 1: Fisioterapia Ortopédica -->
+          <article class="specialty-card logo-card" data-specialty="ortopedia" data-card-color="#0E6E64" data-accent="#8BF6E7" data-pose="1">
+            <div class="specialty-card__content">
+              <div class="specialty-card__header">
+                <img src="assets/img/logo-desporfisio-light.png" alt="Desporfisio Clínica de Reabilitação" class="specialty-card__logo" />
+                <span class="specialty-badge">01 · Ortopedia &amp; Coluna</span>
+              </div>
+              <h3>Fisioterapia Ortopédica e Reabilitação</h3>
+              <p class="specialty-card__summary">
+                Tratamento focado em recuperar movimentos, eliminar dores crônicas ou agudas e devolver segurança às suas articulações — da coluna vertebral ao joelho, ombro e pós-operatório.
+              </p>
+
+              <div class="specialty-explain">
+                <div>
+                  <span>Para quem é indicado</span>
+                  <p>Hérnia de disco, lombalgia, dores no ombro/joelho, tendinites, fraturas e reabilitação pós-cirúrgica.</p>
+                </div>
+                <div>
+                  <span>O que você faz na sessão</span>
+                  <p>Avaliação biomecânica, terapia manual, mobilizações articulares, fortalecimento progressivo e analgesia.</p>
+                </div>
+              </div>
+
+              <div class="specialty-card__footer">
+                <a href="https://wa.me/5561982801057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20Fisioterapia%20Ortop%C3%A9dica%20na%20Desporfisio." target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--solid">
+                  <span>Agendar Ortopedia</span>
+                </a>
+                <span class="specialty-meta-note">Atendimento particular e convênios</span>
+              </div>
+            </div>
+
+            <div class="specialty-card__media">
+              <div class="card-wall-shadow" aria-hidden="true"></div>
+              <img src="assets/img/hero-ortopedia.png" alt="Escultura 3D de coluna em vidro esmeralda - Fisioterapia Ortopédica" class="specialty-card__img" loading="lazy" />
+            </div>
+          </article>
+
+          <!-- Card 2: Pilates Clínico -->
+          <article class="specialty-card logo-card" data-specialty="pilates" data-card-color="#9E4836" data-accent="#FFD2BF" data-pose="2">
+            <div class="specialty-card__content">
+              <div class="specialty-card__header">
+                <img src="assets/img/logo-desporfisio-light.png" alt="Desporfisio Clínica de Reabilitação" class="specialty-card__logo" />
+                <span class="specialty-badge">02 · Postura &amp; Core</span>
+              </div>
+              <h3>Pilates Clínico e Reeducação Postural</h3>
+              <p class="specialty-card__summary">
+                Exercícios precisos em estúdio equipado (Reformer, Cadillac e solo) conduzidos por fisioterapeutas — perfeitos tanto para quem tem dor na coluna quanto para prevenir lesões e ganhar flexibilidade.
+              </p>
+
+              <div class="specialty-explain">
+                <div>
+                  <span>Para quem é indicado</span>
+                  <p>Quem trabalha sentado, sente rigidez nas costas, busca fortalecimento profundo do core ou manutenção pós-alta.</p>
+                </div>
+                <div>
+                  <span>O que você faz na sessão</span>
+                  <p>Respiração consciente, controle de centro, alongamento assistido por molas e equilíbrio corporal seguro.</p>
+                </div>
+              </div>
+
+              <div class="specialty-card__footer">
+                <a href="https://wa.me/5561982801057?text=Ol%C3%A1!%20Tenho%20interesse%20em%20Pilates%20Cl%C3%ADnico%20na%20Desporfisio." target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--solid">
+                  <span>Conhecer o Pilates</span>
+                </a>
+                <span class="specialty-meta-note">Aulas guiadas por fisioterapeutas</span>
+              </div>
+            </div>
+
+            <div class="specialty-card__media">
+              <div class="card-wall-shadow" aria-hidden="true"></div>
+              <img src="assets/img/hero-pilates.png" alt="Escultura 3D de esfera e anel de Pilates em terracota e champanhe" class="specialty-card__img" loading="lazy" />
+            </div>
+          </article>
+
+          <!-- Card 3: Reabilitação Esportiva -->
+          <article class="specialty-card logo-card" data-specialty="esportiva" data-card-color="#194B7D" data-accent="#94D4FF" data-pose="3">
+            <div class="specialty-card__content">
+              <div class="specialty-card__header">
+                <img src="assets/img/logo-desporfisio-light.png" alt="Desporfisio Clínica de Reabilitação" class="specialty-card__logo" />
+                <span class="specialty-badge">03 · Performance &amp; Retorno</span>
+              </div>
+              <h3>Fisioterapia Esportiva e Pliometria</h3>
+              <p class="specialty-card__summary">
+                Do atleta amador ao competidor: tratamos lesões de ombro, joelho, tornozelo e sobrecargas musculares para você voltar ao tênis, corrida, futebol ou musculação mais forte que antes.
+              </p>
+
+              <div class="specialty-explain">
+                <div>
+                  <span>Para quem é indicado</span>
+                  <p>Lesões esportivas (LCA, menisco, manguito rotador, fascite plantar), recuperação muscular e prevenção.</p>
+                </div>
+                <div>
+                  <span>O que você faz na sessão</span>
+                  <p>Treino de força funcional, pliometria controlada, estabilidade articular, crioterapia e testes de retorno ao esporte.</p>
+                </div>
+              </div>
+
+              <div class="specialty-card__footer">
+                <a href="https://wa.me/5561982801057?text=Ol%C3%A1!%20Quero%20agendar%20Fisioterapia%20Esportiva%20na%20Desporfisio." target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--solid">
+                  <span>Agendar Esportiva</span>
+                </a>
+                <span class="specialty-meta-note">Retorno seguro e mensurável</span>
+              </div>
+            </div>
+
+            <div class="specialty-card__media">
+              <div class="card-wall-shadow" aria-hidden="true"></div>
+              <img src="assets/img/hero-esportiva.png" alt="Escultura 3D cinética azul cobalto e titânio - Fisioterapia Esportiva" class="specialty-card__img" loading="lazy" />
+            </div>
+          </article>
+
+          <!-- Card 4: Liberação Miofascial & Terapia Manual -->
+          <article class="specialty-card logo-card" data-specialty="miofascial" data-card-color="#53356E" data-accent="#E3C4FF" data-pose="4">
+            <div class="specialty-card__content">
+              <div class="specialty-card__header">
+                <img src="assets/img/logo-desporfisio-light.png" alt="Desporfisio Clínica de Reabilitação" class="specialty-card__logo" />
+                <span class="specialty-badge">04 · Alívio &amp; Mobilidade</span>
+              </div>
+              <h3>Liberação Miofascial e Terapias Manuais</h3>
+              <p class="specialty-card__summary">
+                Você não precisa esperar a dor travar sua semana. Técnicas manuais precisas desfazem nós musculares, soltam a fáscia encurtada e restauram o bem-estar físico e postural.
+              </p>
+
+              <div class="specialty-explain">
+                <div>
+                  <span>Para quem é indicado</span>
+                  <p>Pescoço e ombros tensos, dores de cabeça tensionais, rigidez pós-treino e fadiga muscular acumulada.</p>
+                </div>
+                <div>
+                  <span>O que você faz na sessão</span>
+                  <p>Manobras manuais profundas sob medida, eletroestimulação terapêutica, alongamentos guiados e mobilidade.</p>
+                </div>
+              </div>
+
+              <div class="specialty-card__footer">
+                <a href="https://wa.me/5561982801057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20sess%C3%A3o%20de%20Libera%C3%A7%C3%A3o%20Miofascial%20na%20Desporfisio." target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--solid">
+                  <span>Agendar Alívio</span>
+                </a>
+                <span class="specialty-meta-note">Sensação imediata de leveza</span>
+              </div>
+            </div>
+
+            <div class="specialty-card__media">
+              <div class="card-wall-shadow" aria-hidden="true"></div>
+              <img src="assets/img/hero-miofascial.png" alt="Escultura 3D de esferas miofasciais ametista e onda de vidro lavanda" class="specialty-card__img" loading="lazy" />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 5: INTERACTIVE SELF-EXPLANATORY PATIENT TRIAGE & 1ST VISIT GUIDE
+         ============================================================ -->
+    <section class="guide-section section-theme" id="guia-paciente" data-theme-id="guia" data-bg="#1B4D46" data-accent="#94F2DF" data-label="05 · Guia da 1ª Sessão" data-sub="Tire suas dúvidas na hora">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Feito para quem quer entender antes de agendar</span>
+          <h2 class="section-title">
+            Não sabe qual tratamento escolher?<br />
+            <em>Conte o que você sente.</em>
+          </h2>
+        </div>
+
+        <!-- Interactive Symptom / Goal Triage Box -->
+        <div class="triage-panel">
+          <div class="triage-choices" role="radiogroup" aria-label="Selecione sua região de desconforto ou objetivo">
+            <button class="triage-chip is-active" type="button" data-triage="coluna">Coluna, Lombar &amp; Pescoço</button>
+            <button class="triage-chip" type="button" data-triage="ombro">Ombro, Braço &amp; Tendinite</button>
+            <button class="triage-chip" type="button" data-triage="joelho">Joelho, Quadril &amp; Pós-Op</button>
+            <button class="triage-chip" type="button" data-triage="esporte">Lesão no Esporte / Corrida</button>
+            <button class="triage-chip" type="button" data-triage="tensao">Tensão Muscular &amp; Rigidez</button>
+            <button class="triage-chip" type="button" data-triage="prevencao">Prevenção, Postura &amp; Terceira Idade</button>
+          </div>
+
+          <div class="triage-result" id="triage-result" aria-live="polite">
+            <div class="triage-result__badge">
+              <img src="assets/img/logo-desporfisio-light.png" alt="Desporfisio" />
+              <span id="triage-rec-tag">Caminho recomendado</span>
+            </div>
+            <h3 id="triage-title">Fisioterapia Ortopédica + Reeducação Postural</h3>
+            <p id="triage-desc">
+              Começamos identificando qual movimento ou hábito está sobrecarregando sua coluna. Na primeira sessão você já recebe técnicas de alívio seguro e orientações práticas para dormir e trabalhar melhor.
+            </p>
+            <div class="triage-meta-row">
+              <div>
+                <strong>O que costumamos usar</strong>
+                <span id="triage-tech">Terapia manual, descompressão, mobilidade de coluna e fortalecimento de estabilizadores.</span>
+              </div>
+              <div>
+                <strong>Dica para o 1º dia</strong>
+                <span id="triage-tip">Venha com camiseta leve e calça confortável; se tiver ressonância ou raio-x recente, pode trazer.</span>
+              </div>
+            </div>
+            <a id="triage-cta" href="https://wa.me/5561982801057?text=Ol%C3%A1!%20Estou%20com%20desconforto%20na%20coluna%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Desporfisio." target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--solid">
+              <span>Agendar avaliação para este caso</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Ultra-Clear Prep Cards for First-Time Physiotherapy Patients -->
+        <div class="prep-grid">
+          <article class="prep-card">
+            <span class="prep-card__num">Dúvida 01</span>
+            <h3>Que roupa devo vestir?</h3>
+            <p>Roupas leves que facilitem o movimento (legging, shorts ou camiseta folgada) e tênis confortável para os exercícios ativos.</p>
+          </article>
+
+          <article class="prep-card">
+            <span class="prep-card__num">Dúvida 02</span>
+            <h3>Preciso de pedido médico?</h3>
+            <p>Para avaliação <strong>particular, não precisa</strong>: o fisioterapeuta é profissional de primeiro contato. Para <strong>convênios</strong>, consulte pelo WhatsApp os planos aceitos e a guia necessária.</p>
+          </article>
+
+          <article class="prep-card">
+            <span class="prep-card__num">Dúvida 03</span>
+            <h3>Fisioterapia dói?</h3>
+            <p>Nosso objetivo é aliviar sua dor, não agravá-la. Cada técnica e carga de exercício é ajustada em tempo real ao que seu corpo tolera naquele dia.</p>
+          </article>
+
+          <article class="prep-card">
+            <span class="prep-card__num">Dúvida 04</span>
+            <h3>Só devo ir quando estiver com dor?</h3>
+            <p>Não! A fisioterapia preventiva e o Pilates Clínico corrigem desequilíbrios antes da lesão aparecer — especialmente para atletas e na terceira idade.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 6: REAL TEAM (CREFITO), CLINIC SPACE, 5★ REVIEWS & VISIT US
+         ============================================================ -->
+    <section class="trust-section section-theme" id="equipe" data-theme-id="equipe" data-bg="#102634" data-accent="#84EFE2" data-label="06 · Equipe &amp; Visita" data-sub="Fisioterapeutas qualificadas">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="section-kicker">Nossas Profissionais</span>
+            <h2 class="section-title">
+              Mãos qualificadas,<br />
+              <em>cuidado humano de verdade</em>.
+            </h2>
+          </div>
+          <p class="section-lead">
+            Você é atendido por uma equipe fixa de fisioterapeutas qualificadas, reconhecida pelos pacientes como referência em Ceilândia.
+          </p>
+        </div>
+
+        <!-- 5 Real Physiotherapists from clinicadesporfisio.com.br -->
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="team-card__photo">
+              <img src="assets/img/equipe/flavia.jpg" alt="Dra. Flávia - Fisioterapeuta Desporfisio" loading="lazy" />
+            </div>
+            <h3>Flávia</h3>
+            <span>CREFITO 89789-F</span>
+          </article>
+
+          <article class="team-card">
+            <div class="team-card__photo">
+              <img src="assets/img/equipe/ludimila.jpg" alt="Dra. Ludimila - Fisioterapeuta Desporfisio" loading="lazy" />
+            </div>
+            <h3>Ludimila</h3>
+            <span>CREFITO 91595-F</span>
+          </article>
+
+          <article class="team-card">
+            <div class="team-card__photo">
+              <img src="assets/img/equipe/sarah.jpg" alt="Dra. Sarah - Fisioterapeuta Desporfisio" loading="lazy" />
+            </div>
+            <h3>Sarah</h3>
+            <span>CREFITO 253549-F</span>
+          </article>
+
+          <article class="team-card">
+            <div class="team-card__photo">
+              <img src="assets/img/equipe/cassiele.jpg" alt="Dra. Cassiele - Fisioterapeuta Desporfisio" loading="lazy" />
+            </div>
+            <h3>Cassiele</h3>
+            <span>CREFITO 304589-F</span>
+          </article>
+
+          <article class="team-card">
+            <div class="team-card__photo">
+              <img src="assets/img/equipe/carina.jpg" alt="Dra. Carina - Fisioterapeuta Desporfisio" loading="lazy" />
+            </div>
+            <h3>Carina</h3>
+            <span>CREFITO 304590-F</span>
+          </article>
+        </div>
+
+        <!-- Real Clinic Spaces -->
+        <div class="space-strip">
+          <figure class="space-card">
+            <img src="assets/img/equipe/espaco-fisio.jpg" alt="Espaço de Fisioterapia e Reabilitação da Clínica Desporfisio" loading="lazy" />
+            <figcaption>
+              <strong>Área de Fisioterapia &amp; Reabilitação</strong>
+              <span>Equipamentos funcionais, bicicletas ergométricas e espaço amplo para recuperação ativa.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="space-card">
+            <img src="assets/img/equipe/espaco-pilates.jpg" alt="Estúdio de Pilates Clínico da Clínica Desporfisio" loading="lazy" />
+            <figcaption>
+              <strong>Estúdio de Pilates Clínico</strong>
+              <span>Aparelhos completos (Reformer, Cadillac e acessórios) com acompanhamento técnico contínuo.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Real 5-Star Google Reviews -->
+        <div class="reviews-block">
+          <div class="reviews-block__head">
+            <span class="stars" aria-label="Avaliação 5 de 5 estrelas">★★★★★</span>
+            <h3>Histórias reais de quem voltou a se mover sem dor</h3>
+          </div>
+
+          <div class="reviews-grid">
+            <blockquote class="review-card">
+              <p>“Estava com um problema crônico no ombro há 4 meses devido ao jogo de tênis, e após 3 ortopedistas encontrei aqui a recuperação que precisava.”</p>
+              <footer><strong>Heleno Nobre</strong> · Google 5★</footer>
+            </blockquote>
+
+            <blockquote class="review-card">
+              <p>“Cheguei na clínica com medo de não conseguir recuperar os movimentos do braço e em poucas sessões vi a evolução acontecer.”</p>
+              <footer><strong>Felipe</strong> · Google 5★</footer>
+            </blockquote>
+
+            <blockquote class="review-card">
+              <p>“Atendimento humanizado, profissionais qualificados e dedicados. Melhor clínica de fisioterapia da Ceilândia!”</p>
+              <footer><strong>Cintia Queiroz &amp; Rodrigo Corrêa</strong> · Google 5★</footer>
+            </blockquote>
+
+            <blockquote class="review-card">
+              <p>“As mães dos meus pacientes sempre elogiam a Flávia e sua equipe. Sou muito satisfeita com o tratamento e a evolução.”</p>
+              <footer><strong>Dra. Gláucia Oliveira</strong> · Google 5★</footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Real Location, Schedule & Direct Contact Card -->
+        <div class="visit-card" id="contato">
+          <div class="visit-card__info">
+            <img src="assets/img/logo-desporfisio-light.png" alt="Logo Desporfisio" class="visit-card__logo" />
+            <h3>Venha conhecer a Desporfisio</h3>
+            <p class="visit-address">QNM 5, Conjunto P, Lote 26 — Setor M (Ceilândia)<br />Brasília - DF · CEP 72215-066</p>
+
+            <div class="visit-hours">
+              <div><span>Segunda a Sexta</span><strong>07:00 às 18:00</strong></div>
+              <div><span>Sábado e Domingo</span><strong>Fechado</strong></div>
+              <div><span>WhatsApp / Telefone</span><strong>(61) 98280-1057</strong></div>
+            </div>
+
+            <div class="visit-actions">
+              <a href="https://wa.me/5561982801057?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20visita%20ou%20avalia%C3%A7%C3%A3o%20na%20Cl%C3%ADnica%20Desporfisio." target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--solid">
+                <span>Falar no WhatsApp</span>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=QNM+5+Conjunto+P+Lote+26+Ceilandia+Brasilia+DF+72215-066" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--ghost">
+                <span>Abrir rota no Google Maps</span>
+              </a>
+              <a href="https://cleyziz1.github.io/desporfisio-app/baixar.html" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--ghost">
+                <span>Instalar App do Paciente</span>
+              </a>
+              <a href="https://www.instagram.com/clinicadesporfisio/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--ghost">
+                <span>@clinicadesporfisio</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="visit-card__checklist">
+            <span class="visit-card__mini-kicker">Agendamento simplificado</span>
+            <h4>Como marcar em 1 minuto:</h4>
+            <ol>
+              <li>Clique em <strong>Falar no WhatsApp</strong> acima.</li>
+              <li>Conte brevemente sua queixa ou se prefere <strong>Fisioterapia ou Pilates</strong>.</li>
+              <li>Informe se é atendimento <strong>particular ou por convênio</strong>.</li>
+              <li>Escolha o melhor horário entre <strong>07h e 18h</strong> e pronto!</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       SECTION 7: MONUMENTAL FOOTER — OFFICIAL LOGO + SCROLL-REVEALED AQUA-GEL TEXTURE!
+       ============================================================ -->
+  <footer class="concept-footer section-theme" id="rodape" data-theme-id="rodape" data-bg="#F2FAF8" data-accent="#0D9C86" data-light="true" data-label="07 · Desporfisio" data-sub="Movimento hoje, mais vida sempre!">
+    <div class="container concept-footer__inner">
+      <p class="footer-slogan">Movimento hoje, <em>mais vida</em> sempre.</p>
+
+      <!-- Monumental Logo with Scroll-Driven Aqua-Gel Texture Reveal on Top Edge of Letters! -->
+      <div class="footer-logo-stage" id="footer-logo-stage">
+        <img src="assets/img/logo-footer-base.png" alt="Desporfisio — Clínica de Reabilitação" class="footer-logo-base" />
+        <div class="footer-logo-gel-mask" id="footer-logo-gel-mask" aria-hidden="true">
+          <img src="assets/img/logo-footer-gel.png" alt="" class="footer-logo-gel" />
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="#inicio">Topo</a>
+          <a href="#movimento">Como funciona</a>
+          <a href="#especialidades">Especialidades</a>
+          <a href="https://wa.me/5561982801057" target="_blank" rel="noopener noreferrer">WhatsApp (61) 98280-1057</a>
+          <a href="https://www.instagram.com/clinicadesporfisio/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/506635739383697" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </div>
+
+        <p class="concept-disclaimer">
+          Site conceito para demonstração. Não é o site oficial da marca.
+          <a href="https://clinicadesporfisio.com.br/" target="_blank" rel="noopener noreferrer">Visitar site oficial</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
